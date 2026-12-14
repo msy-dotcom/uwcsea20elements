@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Yourself: The first 20 Elements | Mr Sprecks</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Smooth SVG orbital animations */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spin-reverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .orbit-cw {
+            transform-origin: 150px 150px;
+            animation: spin-slow 26s linear infinite;
+        }
+        .orbit-ccw {
+            transform-origin: 150px 150px;
+            animation: spin-reverse 32s linear infinite;
+        }
+        .electron-glow {
+            filter: drop-shadow(0 0 4px rgba(6, 182, 212, 0.7));
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <!-- Brand & UWC Logo -->
+            <div class="flex flex-col sm:flex-row items-center gap-3">
+                <div class="bg-white px-2.5 py-1.5 rounded-xl border border-slate-200 shadow-sm flex items-center shrink-0">
+                    <img
+                        id="header-uwc-logo"
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/UWC_International_RGB_screen.jpg"
+                        alt="UWC Logo"
+                        class="h-8 sm:h-9 w-auto object-contain select-none"
+                        onerror="this.onerror=null; this.src='https://placehold.co/240x44/004b87/ffffff?text=UWC';"
+                    />
+                </div>
+                <div class="text-center sm:text-left">
+                    <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">Test Yourself: The first 20 Elements</h1>
+                    <p class="text-xs text-slate-500 font-medium">Guided by <span class="text-indigo-600 font-semibold">Mr Sprecks</span></p>
+                </div>
+            </div>
+
+            <!-- Session Stats -->
+            <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-center sm:justify-end">
+                <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Score</span>
+                    <span id="stat-score" class="text-sm font-extrabold text-indigo-600">0</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200">
+                    <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider">Streak</span>
+                    <span id="stat-streak" class="text-sm font-extrabold text-amber-600">0 🔥</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
+                    <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Mastered</span>
+                    <span id="stat-mastered" class="text-sm font-extrabold text-emerald-600">0 / 20</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mode Switcher Tabs -->
+        <div class="max-w-6xl mx-auto px-4 pb-3">
+            <nav class="flex flex-wrap gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200/80" aria-label="Lab Modes">
+                <button onclick="switchMode('quiz')" id="tab-quiz" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 bg-white text-indigo-700 shadow-sm">
+                    <span>🎯</span> Elements Quiz
+                </button>
+                <button onclick="switchMode('builder')" id="tab-builder" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-white/60">
+                    <span>⚛️</span> Build the Atom Lab
+                </button>
+                <button onclick="switchMode('reference')" id="tab-reference" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-white/60">
+                    <span>📋</span> First 20 Reference Grid
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+        <!-- ========================================================= -->
+        <!-- MODE 1: ELEMENTS QUIZ                                     -->
+        <!-- ========================================================= -->
+        <section id="view-quiz" class="space-y-6">
+            <!-- Student Name & Topic Filter Bar -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-4">
+                <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                    <div class="flex-1">
+                        <label for="student-name-input" class="block text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-1">Student Name</label>
+                        <input
+                            type="text"
+                            id="student-name-input"
+                            oninput="syncStudentName(this.value)"
+                            placeholder="Enter your full name..."
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                        />
+                    </div>
+                    <div class="flex items-end gap-2">
+                        <button id="back-to-practice-btn" onclick="startPractice(currentQuizTopic)" class="hidden px-4 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold text-sm transition shrink-0">
+                            Practice Mode
+                        </button>
+                        <button id="start-quiz-btn" onclick="attemptStartQuiz(currentQuizTopic)" class="w-full md:w-auto px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-sm transition shrink-0">
+                            Start 10-Question Quiz 🚀
+                        </button>
+                    </div>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-sm font-bold text-slate-900">Select Topic Focus</h2>
+                        <p id="quiz-mode-subtitle" class="text-xs text-slate-500">Practice Mode: unlimited warm-up questions with instant coaching. Start the quiz when ready!</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="quiz-topic-buttons">
+                        <button onclick="selectQuizTopic('all')" data-topic="all" class="topic-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition">All Topics</button>
+                        <button onclick="selectQuizTopic('structure')" data-topic="structure" class="topic-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Atomic Structure</button>
+                        <button onclick="selectQuizTopic('periodic')" data-topic="periodic" class="topic-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Group &amp; Period</button>
+                        <button onclick="selectQuizTopic('identify')" data-topic="identify" class="topic-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Identify from Bohr Model</button>
+                        <button onclick="selectQuizTopic('build')" data-topic="build" class="topic-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Build the Atom</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Quiz Container -->
+            <div id="quiz-active-card" class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                <!-- Progress Header -->
+                <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span id="quiz-q-badge" class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-extrabold">Practice Mode • Q1</span>
+                        <span id="quiz-category-tag" class="text-xs font-semibold text-slate-500">Atomic Structure</span>
+                    </div>
+                    <div id="quiz-progress-wrapper" class="hidden w-32 sm:w-48 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 10%;"></div>
+                    </div>
+                    <span id="practice-mode-hint" class="text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">
+                        Warm-Up Practice
+                    </span>
+                </div>
+
+                <!-- Question Body -->
+                <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Visual Bohr Model Panel (shown when relevant) -->
+                    <div id="quiz-visual-panel" class="lg:col-span-5 flex flex-col items-center justify-center bg-slate-50 rounded-2xl p-5 border border-slate-200/80">
+                        <div id="quiz-bohr-container" class="w-full max-w-[260px] aspect-square flex items-center justify-center"></div>
+                        <div id="quiz-visual-caption" class="mt-3 text-xs font-semibold text-slate-500 text-center"></div>
+                    </div>
+
+                    <!-- Question & Options Panel -->
+                    <div id="quiz-question-panel" class="lg:col-span-7 space-y-5">
+                        <h3 id="quiz-prompt" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug"></h3>
+                        <p id="quiz-subprompt" class="text-sm text-slate-500 hidden"></p>
+
+                        <!-- Answer Choices Grid -->
+                        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+                        <!-- Interactive Build-the-Atom Question Panel -->
+                        <div id="quiz-builder-panel" class="hidden space-y-4">
+                            <!-- Protons & Neutrons -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="p-3 rounded-2xl bg-rose-50/70 border border-rose-200 flex items-center justify-between">
+                                    <div>
+                                        <div class="text-xs font-extrabold text-rose-800">Protons (+)</div>
+                                        <div class="text-[11px] text-rose-600">Atomic Number (Z)</div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" onclick="adjustQuizParticle('p', -1)" class="qb-ctrl w-8 h-8 rounded-lg bg-white border border-rose-200 text-rose-700 font-extrabold hover:bg-rose-100 transition">−</button>
+                                        <span id="qb-p" class="w-7 text-center font-extrabold text-sm text-rose-900">0</span>
+                                        <button type="button" onclick="adjustQuizParticle('p', 1)" class="qb-ctrl w-8 h-8 rounded-lg bg-rose-600 text-white font-extrabold hover:bg-rose-700 transition">+</button>
+                                    </div>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-slate-100/80 border border-slate-200 flex items-center justify-between">
+                                    <div>
+                                        <div class="text-xs font-extrabold text-slate-800">Neutrons (0)</div>
+                                        <div class="text-[11px] text-slate-500">Mass − Protons</div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" onclick="adjustQuizParticle('n', -1)" class="qb-ctrl w-8 h-8 rounded-lg bg-white border border-slate-300 text-slate-700 font-extrabold hover:bg-slate-200 transition">−</button>
+                                        <span id="qb-n" class="w-7 text-center font-extrabold text-sm text-slate-900">0</span>
+                                        <button type="button" onclick="adjustQuizParticle('n', 1)" class="qb-ctrl w-8 h-8 rounded-lg bg-slate-700 text-white font-extrabold hover:bg-slate-800 transition">+</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Electron Shells -->
+                            <div>
+                                <div class="text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Electron Shells (Inside → Out)</div>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                    <div class="p-2.5 rounded-xl bg-cyan-50/70 border border-cyan-200 text-center space-y-1.5">
+                                        <div class="text-[11px] font-bold text-cyan-900">Shell 1 <span class="text-cyan-600 font-normal">(2)</span></div>
+                                        <div class="flex items-center justify-center gap-1.5">
+                                            <button type="button" onclick="adjustQuizShell(0, -1)" class="qb-ctrl w-7 h-7 rounded-lg bg-white border border-cyan-200 text-cyan-700 font-bold hover:bg-cyan-100">−</button>
+                                            <span id="qb-s0" class="w-5 font-extrabold text-sm text-cyan-900">0</span>
+                                            <button type="button" onclick="adjustQuizShell(0, 1)" class="qb-ctrl w-7 h-7 rounded-lg bg-cyan-600 text-white font-bold hover:bg-cyan-700">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-cyan-50/70 border border-cyan-200 text-center space-y-1.5">
+                                        <div class="text-[11px] font-bold text-cyan-900">Shell 2 <span class="text-cyan-600 font-normal">(8)</span></div>
+                                        <div class="flex items-center justify-center gap-1.5">
+                                            <button type="button" onclick="adjustQuizShell(1, -1)" class="qb-ctrl w-7 h-7 rounded-lg bg-white border border-cyan-200 text-cyan-700 font-bold hover:bg-cyan-100">−</button>
+                                            <span id="qb-s1" class="w-5 font-extrabold text-sm text-cyan-900">0</span>
+                                            <button type="button" onclick="adjustQuizShell(1, 1)" class="qb-ctrl w-7 h-7 rounded-lg bg-cyan-600 text-white font-bold hover:bg-cyan-700">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-cyan-50/70 border border-cyan-200 text-center space-y-1.5">
+                                        <div class="text-[11px] font-bold text-cyan-900">Shell 3 <span class="text-cyan-600 font-normal">(8)</span></div>
+                                        <div class="flex items-center justify-center gap-1.5">
+                                            <button type="button" onclick="adjustQuizShell(2, -1)" class="qb-ctrl w-7 h-7 rounded-lg bg-white border border-cyan-200 text-cyan-700 font-bold hover:bg-cyan-100">−</button>
+                                            <span id="qb-s2" class="w-5 font-extrabold text-sm text-cyan-900">0</span>
+                                            <button type="button" onclick="adjustQuizShell(2, 1)" class="qb-ctrl w-7 h-7 rounded-lg bg-cyan-600 text-white font-bold hover:bg-cyan-700">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-cyan-50/70 border border-cyan-200 text-center space-y-1.5">
+                                        <div class="text-[11px] font-bold text-cyan-900">Shell 4 <span class="text-cyan-600 font-normal">(2)</span></div>
+                                        <div class="flex items-center justify-center gap-1.5">
+                                            <button type="button" onclick="adjustQuizShell(3, -1)" class="qb-ctrl w-7 h-7 rounded-lg bg-white border border-cyan-200 text-cyan-700 font-bold hover:bg-cyan-100">−</button>
+                                            <span id="qb-s3" class="w-5 font-extrabold text-sm text-cyan-900">0</span>
+                                            <button type="button" onclick="adjustQuizShell(3, 1)" class="qb-ctrl w-7 h-7 rounded-lg bg-cyan-600 text-white font-bold hover:bg-cyan-700">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Period & Group Selection -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">Period (Row)</label>
+                                    <div class="grid grid-cols-4 gap-1.5" id="qb-period-btns">
+                                        <button type="button" onclick="selectQuizBuildPeriod(1)" data-qp="1" class="qb-ctrl qb-period-btn py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">1</button>
+                                        <button type="button" onclick="selectQuizBuildPeriod(2)" data-qp="2" class="qb-ctrl qb-period-btn py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">2</button>
+                                        <button type="button" onclick="selectQuizBuildPeriod(3)" data-qp="3" class="qb-ctrl qb-period-btn py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">3</button>
+                                        <button type="button" onclick="selectQuizBuildPeriod(4)" data-qp="4" class="qb-ctrl qb-period-btn py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">4</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="qb-group-select" class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">Group (Column)</label>
+                                    <select id="qb-group-select" class="qb-ctrl w-full py-2 px-3 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                        <option value="">-- Choose Group --</option>
+                                        <option value="1">Group 1 (I) — Alkali Metals / H</option>
+                                        <option value="2">Group 2 (II) — Alkaline Earth</option>
+                                        <option value="13">Group 13 (III)</option>
+                                        <option value="14">Group 14 (IV)</option>
+                                        <option value="15">Group 15 (V)</option>
+                                        <option value="16">Group 16 (VI)</option>
+                                        <option value="17">Group 17 (VII) — Halogens</option>
+                                        <option value="18">Group 18 (0 / VIII) — Noble Gases</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Submit / Reset Controls -->
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <button type="button" id="qb-submit-btn" onclick="handleQuizBuilderSubmit()" class="qb-ctrl flex-1 py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-sm transition">
+                                    Submit Built Atom ✓
+                                </button>
+                                <button type="button" onclick="resetQuizBuilder()" class="qb-ctrl py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Teacher's Tip Feedback Box -->
+                        <div id="quiz-feedback" class="hidden rounded-2xl p-4 border text-sm space-y-2 transition-all">
+                            <div class="flex items-center justify-between">
+                                <span id="quiz-feedback-title" class="font-extrabold text-base"></span>
+                            </div>
+                            <p id="quiz-feedback-tip" class="text-slate-700 leading-relaxed"></p>
+                            <div class="pt-2 flex justify-end">
+                                <button onclick="nextQuizQuestion()" id="quiz-next-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+                                    Next Question →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Round Summary Card (Google Classroom Ready) -->
+            <div id="quiz-summary-card" class="hidden bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden max-w-3xl mx-auto">
+                <!-- Certificate Header Banner -->
+                <div class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-cyan-600 px-6 sm:px-8 py-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-widest text-cyan-200">Mr Sprecks • Official Lab Report</div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">Test Yourself: The first 20 Elements — Elements Quiz Summary</h2>
+                    </div>
+                    <div class="flex items-center gap-3 self-start sm:self-center shrink-0">
+                        <div class="bg-white px-3 py-1.5 rounded-xl shadow-sm flex items-center">
+                            <img
+                                id="summary-uwc-logo"
+                                src="https://commons.wikimedia.org/wiki/Special:FilePath/UWC_International_RGB_screen.jpg"
+                                alt="UWC Logo"
+                                class="h-7 w-auto object-contain select-none"
+                                onerror="this.onerror=null; this.src='https://placehold.co/240x44/004b87/ffffff?text=UWC';"
+                            />
+                        </div>
+                        <span id="summary-badge" class="px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur text-xs font-extrabold uppercase tracking-wider border border-white/30">
+                            🏆 Lab Master
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Summary Body -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Student Info & Timestamp Row -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <div class="flex-1">
+                            <label for="summary-name-input" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Student Name (Required before download)</label>
+                            <input
+                                type="text"
+                                id="summary-name-input"
+                                oninput="syncStudentName(this.value)"
+                                placeholder="Type your full name here..."
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-base font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            />
+                            <p id="summary-name-warning" class="mt-1.5 text-xs font-semibold text-rose-600">
+                                ⚠️ Please enter your name above to enable the JPG download.
+                            </p>
+                        </div>
+                        <div class="text-left sm:text-right text-xs text-slate-600 space-y-1 shrink-0">
+                            <div><span class="font-bold text-slate-800">Topic:</span> <span id="summary-topic-label">All Topics</span></div>
+                            <div><span class="font-bold text-slate-800">Completed:</span> <span id="summary-timestamp">—</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Score Metrics -->
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200 text-center">
+                            <div class="text-xs font-bold text-emerald-700 uppercase">Score</div>
+                            <div id="summary-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">0 / 10</div>
+                        </div>
+                        <div class="bg-indigo-50 p-4 rounded-2xl border border-indigo-200 text-center">
+                            <div class="text-xs font-bold text-indigo-700 uppercase">Accuracy</div>
+                            <div id="summary-accuracy" class="text-2xl sm:text-3xl font-extrabold text-indigo-700 mt-1">0%</div>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 text-center">
+                            <div class="text-xs font-bold text-amber-700 uppercase">Best Streak</div>
+                            <div id="summary-streak" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Question-by-Question Review Strip -->
+                    <div>
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Question-by-Question Breakdown (Q1–Q10)</div>
+                        <div id="summary-q-strip" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+                    </div>
+
+                    <!-- Mr Sprecks' Teacher Feedback -->
+                    <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4">
+                        <div class="text-xs font-extrabold text-amber-800 uppercase tracking-wider mb-1">💡 Mr Sprecks' Teacher Feedback</div>
+                        <p id="quiz-summary-comment" class="text-sm text-slate-700 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <button id="download-jpg-btn" onclick="downloadSummaryJPG()" disabled class="px-6 py-3 rounded-xl bg-slate-300 text-slate-500 cursor-not-allowed font-extrabold text-sm transition flex items-center gap-2">
+                            <span>📸</span> Download Summary as JPG
+                        </button>
+                        <button onclick="attemptStartQuiz(currentQuizTopic)" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+                            Retake Quiz
+                        </button>
+                        <button onclick="startPractice(currentQuizTopic)" class="px-5 py-3 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold text-sm transition">
+                            Practice Mode
+                        </button>
+                        <button onclick="switchMode('builder')" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+                            Build the Atom Lab
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODE 2: BUILD THE ATOM LAB                                -->
+        <!-- ========================================================= -->
+        <section id="view-builder" class="hidden space-y-6">
+            <!-- Target Element Banner -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <!-- Nuclide Box -->
+                    <div class="w-16 h-16 rounded-2xl bg-slate-900 text-white flex flex-col justify-center items-center relative shadow-md shrink-0">
+                        <span id="builder-target-mass" class="absolute top-1 left-2 text-[11px] font-bold text-slate-300">23</span>
+                        <span id="builder-target-symbol" class="text-2xl font-extrabold tracking-tight ml-2">Na</span>
+                        <span id="builder-target-atomic" class="absolute bottom-1 left-2 text-[11px] font-bold text-rose-400">11</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">Target Atom</span>
+                            <span id="builder-mastered-pill" class="hidden text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ Mastered</span>
+                        </div>
+                        <h2 id="builder-target-name" class="text-2xl font-extrabold text-slate-900 mt-0.5">Sodium</h2>
+                        <p class="text-xs text-slate-500">Build a neutral atom and identify its Period and Group.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <select id="builder-element-select" onchange="loadBuilderElement(parseInt(this.value))" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </select>
+                    <button onclick="loadRandomBuilderElement()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-sm shrink-0">
+                        Random Element 🎲
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Lab Workspace -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Live Bohr Model Visualizer -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-col items-center justify-between">
+                    <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-500 mb-2">
+                        <span>LIVE BOHR MODEL</span>
+                        <div class="flex items-center gap-1.5">
+                            <span id="builder-live-z" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">Z: 0</span>
+                            <span id="builder-live-mass" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">Mass: 0</span>
+                            <span id="builder-live-config" class="px-2 py-1 rounded-lg bg-cyan-50 text-cyan-700 border border-cyan-200">Config: —</span>
+                        </div>
+                    </div>
+
+                    <div id="builder-bohr-container" class="w-full max-w-[300px] aspect-square flex items-center justify-center my-2"></div>
+
+                    <!-- Color Legend -->
+                    <div class="w-full grid grid-cols-3 gap-2 pt-4 border-t border-slate-100 text-center">
+                        <div class="bg-rose-50 rounded-xl p-2 border border-rose-100">
+                            <div class="text-[11px] font-bold text-rose-600 uppercase">Protons (+)</div>
+                            <div id="builder-legend-p" class="text-lg font-extrabold text-rose-700">0</div>
+                        </div>
+                        <div class="bg-slate-100 rounded-xl p-2 border border-slate-200">
+                            <div class="text-[11px] font-bold text-slate-600 uppercase">Neutrons (0)</div>
+                            <div id="builder-legend-n" class="text-lg font-extrabold text-slate-700">0</div>
+                        </div>
+                        <div class="bg-cyan-50 rounded-xl p-2 border border-cyan-100">
+                            <div class="text-[11px] font-bold text-cyan-600 uppercase">Electrons (-)</div>
+                            <div id="builder-legend-e" class="text-lg font-extrabold text-cyan-700">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Particle & Periodic Table Controls -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-slate-200 space-y-6">
+                    <!-- 1. Nucleus Controls -->
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-3">1. Build the Nucleus</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Protons Control -->
+                            <div class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-200 flex items-center justify-between">
+                                <div>
+                                    <div class="text-sm font-bold text-rose-800">Protons</div>
+                                    <div class="text-[11px] text-rose-600">Atomic Number (Z)</div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="adjustParticle('p', -1)" class="w-9 h-9 rounded-xl bg-white border border-rose-200 text-rose-700 font-extrabold hover:bg-rose-100 transition">−</button>
+                                    <span id="ctrl-p" class="w-8 text-center font-extrabold text-rose-900">0</span>
+                                    <button onclick="adjustParticle('p', 1)" class="w-9 h-9 rounded-xl bg-rose-600 text-white font-extrabold hover:bg-rose-700 transition">+</button>
+                                </div>
+                            </div>
+                            <!-- Neutrons Control -->
+                            <div class="p-3.5 rounded-2xl bg-slate-100/80 border border-slate-200 flex items-center justify-between">
+                                <div>
+                                    <div class="text-sm font-bold text-slate-800">Neutrons</div>
+                                    <div class="text-[11px] text-slate-500">Mass − Protons</div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="adjustParticle('n', -1)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 text-slate-700 font-extrabold hover:bg-slate-200 transition">−</button>
+                                    <span id="ctrl-n" class="w-8 text-center font-extrabold text-slate-900">0</span>
+                                    <button onclick="adjustParticle('n', 1)" class="w-9 h-9 rounded-xl bg-slate-700 text-white font-extrabold hover:bg-slate-800 transition">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Electron Shell Controls -->
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider mb-3">2. Fill Electron Shells (Inside → Out)</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <!-- Shell 1 -->
+                            <div class="p-3 rounded-2xl bg-cyan-50/60 border border-cyan-200 text-center space-y-2">
+                                <div class="text-xs font-bold text-cyan-900">Shell 1 <span class="text-cyan-600 font-normal">(max 2)</span></div>
+                                <div class="flex items-center justify-center gap-2">
+                                    <button onclick="adjustShell(0, -1)" class="w-8 h-8 rounded-lg bg-white border border-cyan-200 text-cyan-700 font-bold hover:bg-cyan-100">−</button>
+                                    <span id="ctrl-s0" class="w-6 font-extrabold text-cyan-900">0</span>
+                                    <button onclick="adjustShell(0, 1)" class="w-8 h-8 rounded-lg bg-cyan-600 text-white font-bold hover:bg-cyan-700">+</button>
+                                </div>
+                            </div>
+                            <!-- Shell 2 -->
+                            <div class="p-3 rounded-2xl bg-cyan-50/60 border border-cyan-200 text-center space-y-2">
+                                <div class="text-xs font-bold text-cyan-900">Shell 2 <span class="text-cyan-600 font-normal">(max 8)</span></div>
+                                <div class="flex items-center justify-center gap-2">
+                                    <button onclick="adjustShell(1, -1)" class="w-8 h-8 rounded-lg bg-white border border-cyan-200 text-cyan-700 font-bold hover:bg-cyan-100">−</button>
+                                    <span id="ctrl-s1" class="w-6 font-extrabold text-cyan-900">0</span>
+                                    <button onclick="adjustShell(1, 1)" class="w-8 h-8 rounded-lg bg-cyan-600 text-white font-bold hover:bg-cyan-700">+</button>
+                                </div>
+                            </div>
+                            <!-- Shell 3 -->
+                            <div class="p-3 rounded-2xl bg-cyan-50/60 border border-cyan-200 text-center space-y-2">
+                                <div class="text-xs font-bold text-cyan-900">Shell 3 <span class="text-cyan-600 font-normal">(max 8)</span></div>
+                                <div class="flex items-center justify-center gap-2">
+                                    <button onclick="adjustShell(2, -1)" class="w-8 h-8 rounded-lg bg-white border border-cyan-200 text-cyan-700 font-bold hover:bg-cyan-100">−</button>
+                                    <span id="ctrl-s2" class="w-6 font-extrabold text-cyan-900">0</span>
+                                    <button onclick="adjustShell(2, 1)" class="w-8 h-8 rounded-lg bg-cyan-600 text-white font-bold hover:bg-cyan-700">+</button>
+                                </div>
+                            </div>
+                            <!-- Shell 4 -->
+                            <div class="p-3 rounded-2xl bg-cyan-50/60 border border-cyan-200 text-center space-y-2">
+                                <div class="text-xs font-bold text-cyan-900">Shell 4 <span class="text-cyan-600 font-normal">(max 2)</span></div>
+                                <div class="flex items-center justify-center gap-2">
+                                    <button onclick="adjustShell(3, -1)" class="w-8 h-8 rounded-lg bg-white border border-cyan-200 text-cyan-700 font-bold hover:bg-cyan-100">−</button>
+                                    <span id="ctrl-s3" class="w-6 font-extrabold text-cyan-900">0</span>
+                                    <button onclick="adjustShell(3, 1)" class="w-8 h-8 rounded-lg bg-cyan-600 text-white font-bold hover:bg-cyan-700">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Period & Group Classification -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-900 uppercase tracking-wider mb-2">3. Select Period (Row)</label>
+                            <div class="grid grid-cols-4 gap-2" id="builder-period-btns">
+                                <button onclick="selectBuilderPeriod(1)" data-p="1" class="period-btn py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 hover:bg-slate-100">1</button>
+                                <button onclick="selectBuilderPeriod(2)" data-p="2" class="period-btn py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 hover:bg-slate-100">2</button>
+                                <button onclick="selectBuilderPeriod(3)" data-p="3" class="period-btn py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 hover:bg-slate-100">3</button>
+                                <button onclick="selectBuilderPeriod(4)" data-p="4" class="period-btn py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 hover:bg-slate-100">4</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="builder-group-select" class="block text-xs font-extrabold text-slate-900 uppercase tracking-wider mb-2">4. Select Group (Column)</label>
+                            <select id="builder-group-select" class="w-full py-2.5 px-3 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="">-- Choose Group --</option>
+                                <option value="1">Group 1 (I) — Alkali Metals / H</option>
+                                <option value="2">Group 2 (II) — Alkaline Earth</option>
+                                <option value="13">Group 13 (III)</option>
+                                <option value="14">Group 14 (IV)</option>
+                                <option value="15">Group 15 (V)</option>
+                                <option value="16">Group 16 (VI)</option>
+                                <option value="17">Group 17 (VII) — Halogens</option>
+                                <option value="18">Group 18 (0 / VIII) — Noble Gases</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button onclick="checkBuiltAtom()" class="flex-1 py-3 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md transition">
+                            Check My Atom ✓
+                        </button>
+                        <button onclick="resetBuilder()" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                            Reset
+                        </button>
+                    </div>
+
+                    <!-- Targeted Feedback Panel -->
+                    <div id="builder-feedback" class="hidden rounded-2xl p-4 border text-sm space-y-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- MODE 3: FIRST 20 REFERENCE GRID (STUDY MODE)              -->
+        <!-- ========================================================= -->
+        <section id="view-reference" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900">First 20 Elements — Mini Periodic Table</h2>
+                        <p class="text-xs text-slate-500">Click any element to inspect its Bohr model, subatomic particles, and Mr Sprecks' memory hook.</p>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-500 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+                        Top-left: Atomic Number (Z) • Top-right: Atomic Mass (Whole)
+                    </div>
+                </div>
+
+                <!-- Scrollable Wrapper for Mobile -->
+                <div class="overflow-x-auto pb-2">
+                    <div class="min-w-[680px] space-y-2">
+                        <!-- Group Headers -->
+                        <div class="grid grid-cols-9 gap-2 text-center text-[11px] font-extrabold text-slate-500 uppercase">
+                            <div class="py-1">Period</div>
+                            <div class="py-1 bg-slate-100 rounded-lg">Grp 1 (I)</div>
+                            <div class="py-1 bg-slate-100 rounded-lg">Grp 2 (II)</div>
+                            <div class="py-1 bg-slate-100 rounded-lg">Grp 13 (III)</div>
+                            <div class="py-1 bg-slate-100 rounded-lg">Grp 14 (IV)</div>
+                            <div class="py-1 bg-slate-100 rounded-lg">Grp 15 (V)</div>
+                            <div class="py-1 bg-slate-100 rounded-lg">Grp 16 (VI)</div>
+                            <div class="py-1 bg-slate-100 rounded-lg">Grp 17 (VII)</div>
+                            <div class="py-1 bg-slate-100 rounded-lg">Grp 18 (0)</div>
+                        </div>
+                        <!-- Dynamic Periodic Grid Rows -->
+                        <div id="reference-grid" class="space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selected Element Detail Inspector -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-4 flex flex-col items-center justify-center bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+                    <div id="ref-bohr-container" class="w-full max-w-[220px] aspect-square flex items-center justify-center"></div>
+                    <span id="ref-config-pill" class="mt-2 px-3 py-1 rounded-full bg-cyan-100 text-cyan-800 text-xs font-extrabold">Shells: 2,4</span>
+                </div>
+                <div class="md:col-span-8 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span id="ref-category" class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">Non-metal</span>
+                            <h3 id="ref-title" class="text-2xl font-extrabold text-slate-900 mt-1.5">Carbon (C) — Z = 6, Mass = 12</h3>
+                        </div>
+                        <button id="ref-build-btn" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+                            Build This Atom ⚛️
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
+                        <div class="bg-rose-50 p-2.5 rounded-xl border border-rose-100">
+                            <div class="text-[10px] font-bold text-rose-600 uppercase">Protons</div>
+                            <div id="ref-p" class="text-lg font-extrabold text-rose-800">6</div>
+                        </div>
+                        <div class="bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+                            <div class="text-[10px] font-bold text-slate-600 uppercase">Neutrons</div>
+                            <div id="ref-n" class="text-lg font-extrabold text-slate-800">6</div>
+                        </div>
+                        <div class="bg-cyan-50 p-2.5 rounded-xl border border-cyan-100">
+                            <div class="text-[10px] font-bold text-cyan-600 uppercase">Electrons</div>
+                            <div id="ref-e" class="text-lg font-extrabold text-cyan-800">6</div>
+                        </div>
+                        <div class="bg-indigo-50 p-2.5 rounded-xl border border-indigo-100">
+                            <div class="text-[10px] font-bold text-indigo-600 uppercase">Period</div>
+                            <div id="ref-period" class="text-lg font-extrabold text-indigo-800">2</div>
+                        </div>
+                        <div class="bg-purple-50 p-2.5 rounded-xl border border-purple-100 col-span-2 sm:col-span-1">
+                            <div class="text-[10px] font-bold text-purple-600 uppercase">Group</div>
+                            <div id="ref-group" class="text-lg font-extrabold text-purple-800">14 (IV)</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-4">
+                        <div class="text-xs font-extrabold text-amber-800 uppercase tracking-wider mb-1">💡 Mr Sprecks' Classroom Memory Hook</div>
+                        <p id="ref-hook" class="text-sm text-slate-700 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 text-xs text-slate-400 border-t border-slate-200/70 bg-white/60">
+        Test Yourself: The first 20 Elements • Designed by Mr Sprecks for Middle School Students
+    </footer>
+
+    <!-- Name Required Modal Popup -->
+    <div id="name-required-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 max-w-md w-full p-6 space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0">
+                    📝
+                </div>
+                <div>
+                    <h3 id="name-modal-title" class="text-lg font-extrabold text-slate-900">Enter Your Name First</h3>
+                    <p class="text-sm text-slate-600 mt-1">
+                        Please enter your full name before starting the 10-question quiz so it appears on your Google Classroom report.
+                    </p>
+                </div>
+            </div>
+            <div>
+                <label for="modal-name-input" class="block text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-1">Student Name</label>
+                <input
+                    type="text"
+                    id="modal-name-input"
+                    oninput="syncStudentName(this.value)"
+                    onkeydown="if (event.key === 'Enter') submitModalNameAndStart();"
+                    placeholder="Type your full name..."
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-800 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                />
+                <p id="modal-name-error" class="hidden mt-1.5 text-xs font-semibold text-rose-600">
+                    Please type your name to begin the quiz.
+                </p>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="closeNameModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                    Stay in Practice
+                </button>
+                <button type="button" onclick="submitModalNameAndStart()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-sm transition">
+                    Start Quiz 🚀
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+    <!-- ========================================================= -->
+    <script>
+        /**
+         * Core Dataset: First 20 Elements (Standard School-Level Mass Numbers)
+         * Includes IUPAC Group (1, 2, 13-18) and Traditional IGCSE/IB Group notation.
+         */
+        const ELEMENTS = [
+            { z: 1,  symbol: "H",  name: "Hydrogen",   mass: 1,  shells: [1],       period: 1, group: 1,  tradGroup: "I",   category: "Non-metal",            color: "bg-sky-50 border-sky-200 hover:border-sky-400",     hook: "Hydrogen is the universe's lightest element—just 1 proton and 1 electron, and zero neutrons in its most common isotope!" },
+            { z: 2,  symbol: "He", name: "Helium",     mass: 4,  shells: [2],       period: 1, group: 18, tradGroup: "0",   category: "Noble Gas",            color: "bg-purple-50 border-purple-200 hover:border-purple-400", hook: "Watch out for the classic exam trap! Helium has 2 outer electrons, NOT 8, yet it sits in Group 18 (0) because its 1st shell is completely full." },
+            { z: 3,  symbol: "Li", name: "Lithium",    mass: 7,  shells: [2,1],     period: 2, group: 1,  tradGroup: "I",   category: "Alkali Metal",         color: "bg-rose-50 border-rose-200 hover:border-rose-400",   hook: "Lithium powers your phone battery! With configuration 2,1, it has 2 shells (Period 2) and 1 valence electron (Group 1)." },
+            { z: 4,  symbol: "Be", name: "Beryllium",  mass: 9,  shells: [2,2],     period: 2, group: 2,  tradGroup: "II",  category: "Alkaline Earth Metal", color: "bg-orange-50 border-orange-200 hover:border-orange-400", hook: "Beryllium gives emeralds their green color. Notice 2,2: two shells = Period 2, two outer electrons = Group 2." },
+            { z: 5,  symbol: "B",  name: "Boron",      mass: 11, shells: [2,3],     period: 2, group: 13, tradGroup: "III", category: "Metalloid",            color: "bg-teal-50 border-teal-200 hover:border-teal-400",   hook: "Boron sits on the metalloid staircase. Its 3 valence electrons place it in Group 13 (traditional Group III)." },
+            { z: 6,  symbol: "C",  name: "Carbon",     mass: 12, shells: [2,4],     period: 2, group: 14, tradGroup: "IV",  category: "Non-metal",            color: "bg-sky-50 border-sky-200 hover:border-sky-400",     hook: "The backbone of life! 6 protons, 6 neutrons, 6 electrons (2,4). Those 4 valence electrons let Carbon form 4 covalent bonds." },
+            { z: 7,  symbol: "N",  name: "Nitrogen",   mass: 14, shells: [2,5],     period: 2, group: 15, tradGroup: "V",   category: "Non-metal",            color: "bg-sky-50 border-sky-200 hover:border-sky-400",     hook: "Makes up 78% of the air you're breathing right now. Configuration 2,5 puts it in Period 2, Group 15 (V)." },
+            { z: 8,  symbol: "O",  name: "Oxygen",     mass: 16, shells: [2,6],     period: 2, group: 16, tradGroup: "VI",  category: "Non-metal",            color: "bg-sky-50 border-sky-200 hover:border-sky-400",     hook: "8 protons, 8 neutrons, 8 electrons (2,6). It needs 2 more electrons to complete its octet, which is why it forms O²⁻ ions." },
+            { z: 9,  symbol: "F",  name: "Fluorine",   mass: 19, shells: [2,7],     period: 2, group: 17, tradGroup: "VII", category: "Halogen",              color: "bg-emerald-50 border-emerald-200 hover:border-emerald-400", hook: "The most reactive non-metal! With 7 valence electrons (2,7), it desperately wants 1 more electron to reach a full shell." },
+            { z: 10, symbol: "Ne", name: "Neon",       mass: 20, shells: [2,8],     period: 2, group: 18, tradGroup: "0",   category: "Noble Gas",            color: "bg-purple-50 border-purple-200 hover:border-purple-400", hook: "Bright glowing signs! Configuration 2,8 means a full outer shell of 8—completely unreactive and happy in Group 18 (0)." },
+            { z: 11, symbol: "Na", name: "Sodium",     mass: 23, shells: [2,8,1],   period: 3, group: 1,  tradGroup: "I",   category: "Alkali Metal",         color: "bg-rose-50 border-rose-200 hover:border-rose-400",   hook: "Symbol 'Na' comes from Latin 'Natrium'. 3 occupied shells (2,8,1) = Period 3; 1 outer electron = Group 1. Fizzes wildly in water!" },
+            { z: 12, symbol: "Mg", name: "Magnesium",  mass: 24, shells: [2,8,2],   period: 3, group: 2,  tradGroup: "II",  category: "Alkaline Earth Metal", color: "bg-orange-50 border-orange-200 hover:border-orange-400", hook: "Burns with a dazzling white flame in the lab! 12 protons, 12 neutrons, and 2,8,2 electrons." },
+            { z: 13, symbol: "Al", name: "Aluminium",  mass: 27, shells: [2,8,3],   period: 3, group: 13, tradGroup: "III", category: "Post-Transition Metal", color: "bg-amber-50 border-amber-200 hover:border-amber-400", hook: "Light, strong, and used in aircraft. Careful with neutrons: 27 − 13 = 14 neutrons!" },
+            { z: 14, symbol: "Si", name: "Silicon",    mass: 28, shells: [2,8,4],   period: 3, group: 14, tradGroup: "IV",  category: "Metalloid",            color: "bg-teal-50 border-teal-200 hover:border-teal-400",   hook: "Found in sand and computer microchips. Just like Carbon above it, Silicon has 4 valence electrons (2,8,4)." },
+            { z: 15, symbol: "P",  name: "Phosphorus", mass: 31, shells: [2,8,5],   period: 3, group: 15, tradGroup: "V",   category: "Non-metal",            color: "bg-sky-50 border-sky-200 hover:border-sky-400",     hook: "Essential for DNA and matchboxes. Mass 31 minus 15 protons gives 16 neutrons." },
+            { z: 16, symbol: "S",  name: "Sulfur",     mass: 32, shells: [2,8,6],   period: 3, group: 16, tradGroup: "VI",  category: "Non-metal",            color: "bg-sky-50 border-sky-200 hover:border-sky-400",     hook: "A bright yellow solid with a famous volcanic smell. 16 protons, 16 neutrons, and 2,8,6 electrons." },
+            { z: 17, symbol: "Cl", name: "Chlorine",   mass: 35, shells: [2,8,7],   period: 3, group: 17, tradGroup: "VII", category: "Halogen",              color: "bg-emerald-50 border-emerald-200 hover:border-emerald-400", hook: "Used to keep swimming pools clean. With 7 valence electrons (2,8,7), it's a classic Group 17 (VII) halogen." },
+            { z: 18, symbol: "Ar", name: "Argon",      mass: 40, shells: [2,8,8],   period: 3, group: 18, tradGroup: "0",   category: "Noble Gas",            color: "bg-purple-50 border-purple-200 hover:border-purple-400", hook: "Check those neutrons! Argon has mass 40 and 18 protons, so it has 22 neutrons. Its 2,8,8 shells are completely full." },
+            { z: 19, symbol: "K",  name: "Potassium",  mass: 39, shells: [2,8,8,1], period: 4, group: 1,  tradGroup: "I",   category: "Alkali Metal",         color: "bg-rose-50 border-rose-200 hover:border-rose-400",   hook: "Symbol 'K' comes from 'Kalium'. Notice we start Shell 4 after 8 electrons in Shell 3: 2,8,8,1 → Period 4, Group 1!" },
+            { z: 20, symbol: "Ca", name: "Calcium",    mass: 40, shells: [2,8,8,2], period: 4, group: 2,  tradGroup: "II",  category: "Alkaline Earth Metal", color: "bg-orange-50 border-orange-200 hover:border-orange-400", hook: "Builds strong bones and teeth! 20 protons, 20 neutrons, and 2,8,8,2 electrons (Period 4, Group 2)." }
+        ];
+
+        // Global Session State
+        let sessionScore = 0;
+        let sessionStreak = 0;
+        let masteredSet = new Set(); // Stores atomic numbers (z) mastered in Quiz or Builder
+
+        // Quiz State
+        let studentName = '';
+        let currentQuizTopic = 'all';
+        let isPracticeMode = true;
+        let practiceCount = 1;
+        let pendingQuizTopic = 'all';
+        let quizQuestions = [];
+        let quizResults = [];
+        let quizCompletedAt = '';
+        let quizIndex = 0;
+        let quizCorrectCount = 0;
+        let quizBestStreak = 0;
+        let quizCurrentStreak = 0;
+        let quizAnswered = false;
+        let quizBuildState = { p: 0, n: 0, shells: [0, 0, 0, 0], period: null };
+
+        const TOPIC_LABELS = {
+            all: 'All Topics',
+            structure: 'Atomic Structure',
+            periodic: 'Group & Period',
+            identify: 'Identify from Bohr Model',
+            build: 'Build the Atom'
+        };
+
+        function syncStudentName(val) {
+            studentName = val;
+            const topInput = document.getElementById('student-name-input');
+            const sumInput = document.getElementById('summary-name-input');
+            const modalInput = document.getElementById('modal-name-input');
+            if (topInput && topInput.value !== val) topInput.value = val;
+            if (sumInput && sumInput.value !== val) sumInput.value = val;
+            if (modalInput && modalInput.value !== val) modalInput.value = val;
+            if ((val || '').trim()) {
+                const modalErr = document.getElementById('modal-name-error');
+                if (modalErr) modalErr.classList.add('hidden');
+            }
+            updateDownloadButtonState();
+        }
+
+        function updateDownloadButtonState() {
+            const hasName = Boolean((studentName || '').trim());
+            const btn = document.getElementById('download-jpg-btn');
+            const warning = document.getElementById('summary-name-warning');
+            const sumInput = document.getElementById('summary-name-input');
+
+            if (btn) {
+                btn.disabled = !hasName;
+                btn.className = hasName
+                    ? "px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition flex items-center gap-2 cursor-pointer"
+                    : "px-6 py-3 rounded-xl bg-slate-300 text-slate-500 cursor-not-allowed font-extrabold text-sm transition flex items-center gap-2";
+            }
+            if (warning) {
+                warning.classList.toggle('hidden', hasName);
+            }
+            if (sumInput) {
+                sumInput.classList.toggle('border-rose-400', !hasName);
+                sumInput.classList.toggle('border-slate-300', hasName);
+            }
+        }
+
+        // Builder State & Constants
+        let builderTarget = ELEMENTS[10]; // Default: Sodium (Na)
+        let builderState = { p: 0, n: 0, shells: [0, 0, 0, 0], period: null };
+        const SHELL_MAX = [2, 8, 8, 2];
+
+        // =========================================================
+        // SHARED HELPERS: NAVIGATION, STATUS BAR & BOHR MODEL SVG
+        // =========================================================
+        function switchMode(mode) {
+            ['quiz', 'builder', 'reference'].forEach(m => {
+                const view = document.getElementById(`view-${m}`);
+                const tab = document.getElementById(`tab-${m}`);
+                if (!view || !tab) return;
+
+                if (m === mode) {
+                    view.classList.remove('hidden');
+                    tab.className = "flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 bg-white text-indigo-700 shadow-sm";
+                } else {
+                    view.classList.add('hidden');
+                    tab.className = "flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-white/60";
+                }
+            });
+
+            if (mode === 'reference') {
+                renderReferenceGrid();
+            }
+        }
+
+        function updateStatusBar() {
+            const scoreEl = document.getElementById('stat-score');
+            const streakEl = document.getElementById('stat-streak');
+            const masteredEl = document.getElementById('stat-mastered');
+            if (scoreEl) scoreEl.textContent = sessionScore;
+            if (streakEl) streakEl.textContent = `${sessionStreak} 🔥`;
+            if (masteredEl) masteredEl.textContent = `${masteredSet.size} / 20`;
+        }
+
+        function formatGroupLabel(group, tradGroup) {
+            return `Group ${group} (${tradGroup})`;
+        }
+
+        /**
+         * Generates an animated SVG Bohr model for the given electron shell counts.
+         */
+        function createBohrSVG(shells, opts = {}) {
+            const radii = [48, 76, 104, 132];
+            const isBuilder = typeof opts.p === 'number';
+            const lastOccupied = shells.reduce((acc, count, idx) => (count > 0 ? idx : acc), -1);
+            const ringsToDraw = isBuilder ? 4 : Math.max(1, lastOccupied + 1);
+
+            let ringsMarkup = '';
+            let electronsMarkup = '';
+
+            for (let i = 0; i < ringsToDraw; i++) {
+                const r = radii[i];
+                const count = shells[i] || 0;
+                const strokeColor = count > 0 ? '#94a3b8' : '#e2e8f0';
+                const dashAttr = count > 0 ? '' : 'stroke-dasharray="4 4"';
+
+                ringsMarkup += `<circle cx="150" cy="150" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="1.75" ${dashAttr} />`;
+
+                if (count > 0) {
+                    const spinClass = i % 2 === 0 ? 'orbit-cw' : 'orbit-ccw';
+                    let dots = '';
+                    for (let k = 0; k < count; k++) {
+                        const angle = (2 * Math.PI * k) / count - Math.PI / 2;
+                        const cx = (150 + r * Math.cos(angle)).toFixed(1);
+                        const cy = (150 + r * Math.sin(angle)).toFixed(1);
+                        dots += `<circle cx="${cx}" cy="${cy}" r="6.5" fill="#06b6d4" stroke="#ffffff" stroke-width="2" class="electron-glow" />`;
+                    }
+                    electronsMarkup += `<g class="${spinClass}">${dots}</g>`;
+                }
+            }
+
+            // Nucleus label content
+            let nucleusContent = '';
+            if (opts.hideNucleusText) {
+                nucleusContent = `<text x="150" y="157" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="800">?</text>`;
+            } else if (opts.symbol) {
+                nucleusContent = `<text x="150" y="157" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">${opts.symbol}</text>`;
+            } else if (isBuilder) {
+                nucleusContent = `
+                    <text x="150" y="147" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="800">${opts.p}p+</text>
+                    <text x="150" y="162" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="700">${opts.n}n0</text>
+                `;
+            }
+
+            return `
+                <svg viewBox="0 0 300 300" class="w-full h-full select-none" role="img" aria-label="Bohr atomic model">
+                    <defs>
+                        <radialGradient id="nucleusGrad" cx="35%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#6366f1" />
+                            <stop offset="100%" stop-color="#1e1b4b" />
+                        </radialGradient>
+                    </defs>
+                    ${ringsMarkup}
+                    ${electronsMarkup}
+                    <circle cx="150" cy="150" r="26" fill="url(#nucleusGrad)" stroke="#e0e7ff" stroke-width="2.5" />
+                    ${nucleusContent}
+                </svg>
+            `;
+        }
+
+        // =========================================================
+        // MODE 1: MASTERY QUIZ LOGIC
+        // =========================================================
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function generateQuizQuestion(topic) {
+            const el = ELEMENTS[Math.floor(Math.random() * ELEMENTS.length)];
+            const neutrons = el.mass - el.z;
+            const configStr = el.shells.join(',');
+
+            // Choose specific question type based on filter
+            let qType = topic;
+            if (topic === 'all') {
+                const types = ['structure', 'periodic', 'identify', 'build'];
+                qType = types[Math.floor(Math.random() * types.length)];
+            }
+
+            if (qType === 'build') {
+                return {
+                    el,
+                    isBuilder: true,
+                    category: "Build the Atom",
+                    prompt: `Build a neutral atom of ${el.name} (${el.symbol}) and select its Period & Group.`,
+                    subprompt: `Atomic Number (Z) = ${el.z}  •  Mass Number (A) = ${el.mass}`,
+                    showVisual: true,
+                    tip: el.hook
+                };
+            }
+
+            if (qType === 'identify') {
+                const distractors = shuffle(ELEMENTS.filter(e => e.z !== el.z)).slice(0, 3);
+                const options = shuffle([el, ...distractors]).map(e => `${e.name} (${e.symbol})`);
+                return {
+                    el,
+                    category: "Identify from Bohr Model",
+                    prompt: "Which element is represented by this neutral Bohr model?",
+                    subprompt: "Count the total electrons to find the Atomic Number (Z).",
+                    options,
+                    answer: `${el.name} (${el.symbol})`,
+                    showVisual: true,
+                    hideNucleusText: true,
+                    tip: `Count the electrons from the inside out: ${configStr}. That gives ${el.z} electrons in total, which means Atomic Number ${el.z} — ${el.name} (${el.symbol})!`
+                };
+            }
+
+            if (qType === 'structure') {
+                const subTypes = ['neutrons', 'config', 'protons', 'mass'];
+                const sub = subTypes[Math.floor(Math.random() * subTypes.length)];
+
+                if (sub === 'neutrons') {
+                    const wrongSet = new Set([neutrons]);
+                    while (wrongSet.size < 4) {
+                        const candidate = Math.max(0, neutrons + Math.floor(Math.random() * 9) - 4);
+                        wrongSet.add(candidate);
+                    }
+                    return {
+                        el,
+                        category: "Atomic Structure",
+                        prompt: `How many neutrons are in a standard atom of ${el.name} (${el.symbol})?`,
+                        subprompt: `Atomic Number (Z) = ${el.z}  •  Mass Number (A) = ${el.mass}`,
+                        options: shuffle([...wrongSet]).map(String),
+                        answer: String(neutrons),
+                        showVisual: false,
+                        tip: `Remember the golden rule: Neutrons = Mass Number − Atomic Number. For ${el.name}, ${el.mass} − ${el.z} = ${neutrons} neutrons.`
+                    };
+                }
+
+                if (sub === 'config') {
+                    const distractors = shuffle(ELEMENTS.filter(e => e.z !== el.z)).slice(0, 3).map(e => e.shells.join(','));
+                    return {
+                        el,
+                        category: "Atomic Structure",
+                        prompt: `What is the electron shell configuration of a neutral ${el.name} (${el.symbol}) atom?`,
+                        subprompt: `Atomic Number (Z) = ${el.z}`,
+                        options: shuffle([configStr, ...distractors]),
+                        answer: configStr,
+                        showVisual: false,
+                        tip: `Fill shells from the inside out using the 2, 8, 8, 2 rule. ${el.z} electrons arrange as ${configStr}.`
+                    };
+                }
+
+                if (sub === 'mass') {
+                    const wrongSet = new Set([el.mass]);
+                    while (wrongSet.size < 4) {
+                        const candidate = Math.max(1, el.mass + Math.floor(Math.random() * 9) - 4);
+                        wrongSet.add(candidate);
+                    }
+                    return {
+                        el,
+                        category: "Atomic Structure",
+                        prompt: `What is the whole-number Atomic Mass (Mass Number) of ${el.name} (${el.symbol})?`,
+                        subprompt: `It has ${el.z} protons and ${neutrons} neutrons in its nucleus.`,
+                        options: shuffle([...wrongSet]).map(String),
+                        answer: String(el.mass),
+                        showVisual: false,
+                        tip: `Mass Number = Protons + Neutrons. For ${el.name}, ${el.z} + ${neutrons} = ${el.mass}.`
+                    };
+                }
+
+                // Protons question
+                const wrongP = new Set([el.z]);
+                while (wrongP.size < 4) {
+                    const candidate = Math.max(1, Math.min(20, el.z + Math.floor(Math.random() * 7) - 3));
+                    wrongP.add(candidate);
+                }
+                return {
+                    el,
+                    category: "Atomic Structure",
+                    prompt: `How many protons are in the nucleus of ${el.name} (${el.symbol})?`,
+                    subprompt: `Electron configuration: ${configStr}`,
+                    options: shuffle([...wrongP]).map(String),
+                    answer: String(el.z),
+                    showVisual: true,
+                    hideNucleusText: false,
+                    tip: `In a neutral atom, Protons = Electrons = Atomic Number (Z). ${el.name} has ${el.z} protons.`
+                };
+            }
+
+            // Group & Period questions
+            const pSubTypes = ['period', 'group', 'valence'];
+            const pSub = pSubTypes[Math.floor(Math.random() * pSubTypes.length)];
+
+            if (pSub === 'period') {
+                return {
+                    el,
+                    category: "Group & Period",
+                    prompt: `Which Period (row) of the Periodic Table does ${el.name} (${el.symbol}) belong to?`,
+                    subprompt: `Electron configuration: ${configStr}`,
+                    options: ['Period 1', 'Period 2', 'Period 3', 'Period 4'],
+                    answer: `Period ${el.period}`,
+                    showVisual: true,
+                    hideNucleusText: false,
+                    tip: `Period Number = Number of occupied electron shells! ${el.name} (${configStr}) uses ${el.period} shell${el.period > 1 ? 's' : ''}, so it sits in Period ${el.period}.`
+                };
+            }
+
+            if (pSub === 'group') {
+                const allGroups = [
+                    { g: 1, t: 'I' }, { g: 2, t: 'II' }, { g: 13, t: 'III' }, { g: 14, t: 'IV' },
+                    { g: 15, t: 'V' }, { g: 16, t: 'VI' }, { g: 17, t: 'VII' }, { g: 18, t: '0' }
+                ];
+                const correctLabel = formatGroupLabel(el.group, el.tradGroup);
+                const wrongLabels = shuffle(allGroups.filter(x => x.g !== el.group))
+                    .slice(0, 3)
+                    .map(x => formatGroupLabel(x.g, x.t));
+                const heliumExtra = el.z === 2
+                    ? " Careful! Helium only has 2 electrons, but its 1st shell is completely full, putting it in Group 18 (0)."
+                    : ` The outer shell has ${el.shells[el.shells.length - 1]} valence electron${el.shells[el.shells.length - 1] > 1 ? 's' : ''}, placing it in ${correctLabel}.`;
+
+                return {
+                    el,
+                    category: "Group & Period",
+                    prompt: `Which Group (column) of the Periodic Table does ${el.name} (${el.symbol}) belong to?`,
+                    subprompt: `Electron configuration: ${configStr}`,
+                    options: shuffle([correctLabel, ...wrongLabels]),
+                    answer: correctLabel,
+                    showVisual: true,
+                    hideNucleusText: false,
+                    tip: `Group links directly to outer-shell (valence) electrons.${heliumExtra}`
+                };
+            }
+
+            // Valence electrons question
+            const valence = el.shells[el.shells.length - 1];
+            const wrongV = new Set([valence]);
+            while (wrongV.size < 4) {
+                wrongV.add(Math.floor(Math.random() * 8) + 1);
+            }
+            return {
+                el,
+                category: "Group & Period",
+                prompt: `How many outer-shell (valence) electrons does ${el.name} (${el.symbol}) have?`,
+                subprompt: `Period ${el.period}  •  ${formatGroupLabel(el.group, el.tradGroup)}`,
+                options: shuffle([...wrongV]).map(String),
+                answer: String(valence),
+                showVisual: false,
+                tip: `${el.name} has electron configuration ${configStr}, so its outermost shell holds ${valence} valence electron${valence > 1 ? 's' : ''}.`
+            };
+        }
+
+        function updateTopicButtons(topic) {
+            document.querySelectorAll('.topic-btn').forEach(btn => {
+                if (btn.dataset.topic === topic) {
+                    btn.className = "topic-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition";
+                } else {
+                    btn.className = "topic-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+                }
+            });
+        }
+
+        function selectQuizTopic(topic) {
+            if (isPracticeMode) {
+                startPractice(topic);
+            } else {
+                attemptStartQuiz(topic);
+            }
+        }
+
+        function openNameModal(topic) {
+            pendingQuizTopic = topic || currentQuizTopic;
+            const modal = document.getElementById('name-required-modal');
+            const modalInput = document.getElementById('modal-name-input');
+            const modalErr = document.getElementById('modal-name-error');
+            if (modalErr) modalErr.classList.add('hidden');
+            if (modalInput) modalInput.value = studentName;
+            if (modal) modal.classList.remove('hidden');
+            setTimeout(() => {
+                if (modalInput) modalInput.focus();
+            }, 50);
+        }
+
+        function closeNameModal() {
+            const modal = document.getElementById('name-required-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function submitModalNameAndStart() {
+            const modalInput = document.getElementById('modal-name-input');
+            const modalErr = document.getElementById('modal-name-error');
+            const trimmed = (modalInput ? modalInput.value : studentName).trim();
+            if (!trimmed) {
+                if (modalErr) modalErr.classList.remove('hidden');
+                if (modalInput) modalInput.focus();
+                return;
+            }
+            syncStudentName(trimmed);
+            closeNameModal();
+            startQuiz(pendingQuizTopic);
+        }
+
+        function attemptStartQuiz(topic) {
+            if (!(studentName || '').trim()) {
+                openNameModal(topic);
+                return;
+            }
+            startQuiz(topic);
+        }
+
+        function startPractice(topic) {
+            isPracticeMode = true;
+            currentQuizTopic = topic;
+            practiceCount = 1;
+            quizQuestions = [generateQuizQuestion(topic)];
+            quizIndex = 0;
+            quizAnswered = false;
+
+            updateTopicButtons(topic);
+
+            const backBtn = document.getElementById('back-to-practice-btn');
+            if (backBtn) backBtn.classList.add('hidden');
+            const subtitle = document.getElementById('quiz-mode-subtitle');
+            if (subtitle) subtitle.textContent = "Practice Mode: unlimited warm-up questions with instant coaching. Start the quiz when ready!";
+
+            document.getElementById('quiz-summary-card').classList.add('hidden');
+            document.getElementById('quiz-active-card').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        function startQuiz(topic) {
+            isPracticeMode = false;
+            currentQuizTopic = topic;
+            quizQuestions = Array.from({ length: 10 }, () => generateQuizQuestion(topic));
+            quizResults = [];
+            quizIndex = 0;
+            quizCorrectCount = 0;
+            quizBestStreak = 0;
+            quizCurrentStreak = 0;
+            quizAnswered = false;
+
+            updateTopicButtons(topic);
+
+            const backBtn = document.getElementById('back-to-practice-btn');
+            if (backBtn) backBtn.classList.remove('hidden');
+            const subtitle = document.getElementById('quiz-mode-subtitle');
+            if (subtitle) subtitle.textContent = "Quiz Mode: 10-question round with a Google Classroom summary report at the end.";
+
+            document.getElementById('quiz-summary-card').classList.add('hidden');
+            document.getElementById('quiz-active-card').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = quizQuestions[quizIndex];
+            quizAnswered = false;
+
+            const badgeEl = document.getElementById('quiz-q-badge');
+            const progressWrapper = document.getElementById('quiz-progress-wrapper');
+            const practiceHint = document.getElementById('practice-mode-hint');
+
+            if (isPracticeMode) {
+                badgeEl.textContent = `Practice Mode • Q${practiceCount}`;
+                badgeEl.className = "px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-extrabold";
+                progressWrapper.classList.add('hidden');
+                practiceHint.classList.remove('hidden');
+            } else {
+                badgeEl.textContent = `Question ${quizIndex + 1} of 10`;
+                badgeEl.className = "px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-extrabold";
+                progressWrapper.classList.remove('hidden');
+                practiceHint.classList.add('hidden');
+                document.getElementById('quiz-progress-bar').style.width = `${((quizIndex + 1) / 10) * 100}%`;
+            }
+
+            document.getElementById('quiz-category-tag').textContent = q.category;
+            document.getElementById('quiz-prompt').textContent = q.prompt;
+
+            const subEl = document.getElementById('quiz-subprompt');
+            if (q.subprompt) {
+                subEl.textContent = q.subprompt;
+                subEl.classList.remove('hidden');
+            } else {
+                subEl.classList.add('hidden');
+            }
+
+            // Visual panel handling
+            const visualPanel = document.getElementById('quiz-visual-panel');
+            const questionPanel = document.getElementById('quiz-question-panel');
+            const optionsContainer = document.getElementById('quiz-options');
+            const builderPanel = document.getElementById('quiz-builder-panel');
+
+            if (q.isBuilder) {
+                visualPanel.classList.remove('hidden');
+                questionPanel.className = "lg:col-span-7 space-y-5";
+                optionsContainer.classList.add('hidden');
+                optionsContainer.innerHTML = '';
+                builderPanel.classList.remove('hidden');
+                setQuizBuilderDisabled(false);
+                resetQuizBuilder();
+            } else {
+                builderPanel.classList.add('hidden');
+                optionsContainer.classList.remove('hidden');
+
+                if (q.showVisual) {
+                    visualPanel.classList.remove('hidden');
+                    questionPanel.className = "lg:col-span-7 space-y-5";
+                    document.getElementById('quiz-bohr-container').innerHTML = createBohrSVG(q.el.shells, {
+                        symbol: q.hideNucleusText ? '' : q.el.symbol,
+                        hideNucleusText: q.hideNucleusText
+                    });
+                    document.getElementById('quiz-visual-caption').textContent = q.hideNucleusText
+                        ? "Inspect the electron shells carefully"
+                        : `${q.el.name} (${q.el.symbol}) Bohr Model`;
+                } else {
+                    visualPanel.classList.add('hidden');
+                    questionPanel.className = "lg:col-span-12 space-y-5 max-w-3xl mx-auto w-full";
+                }
+
+                // Render multiple-choice options
+                optionsContainer.innerHTML = '';
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = "quiz-opt-btn text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 font-bold text-slate-800 transition-all";
+                    btn.textContent = opt;
+                    btn.onclick = () => handleQuizAnswer(opt, btn);
+                    optionsContainer.appendChild(btn);
+                });
+            }
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+        }
+
+        function handleQuizAnswer(selectedOption, clickedBtn) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = quizQuestions[quizIndex];
+            const isCorrect = selectedOption === q.answer;
+
+            if (!isPracticeMode) {
+                quizResults.push({
+                    num: quizIndex + 1,
+                    category: q.category,
+                    symbol: q.el.symbol,
+                    isCorrect
+                });
+            }
+
+            // Highlight correct / selected buttons and lock options
+            document.querySelectorAll('#quiz-options .quiz-opt-btn').forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent === q.answer) {
+                    btn.className = "quiz-opt-btn text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-900 transition-all";
+                } else if (btn === clickedBtn && !isCorrect) {
+                    btn.className = "quiz-opt-btn text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 font-bold text-rose-900 transition-all";
+                } else {
+                    btn.className = "quiz-opt-btn text-left p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 font-bold text-slate-400 opacity-70 transition-all";
+                }
+            });
+
+            const fbBox = document.getElementById('quiz-feedback');
+            const fbTitle = document.getElementById('quiz-feedback-title');
+
+            if (isCorrect) {
+                if (!isPracticeMode) {
+                    quizCorrectCount++;
+                    quizCurrentStreak++;
+                    if (quizCurrentStreak > quizBestStreak) quizBestStreak = quizCurrentStreak;
+                }
+                sessionStreak++;
+                sessionScore += 10;
+                masteredSet.add(q.el.z);
+
+                fbBox.className = "rounded-2xl p-4 border border-emerald-200 bg-emerald-50/80 text-sm space-y-2";
+                fbTitle.className = "font-extrabold text-base text-emerald-800";
+                fbTitle.textContent = "✅ Spot on!";
+            } else {
+                if (!isPracticeMode) quizCurrentStreak = 0;
+                sessionStreak = 0;
+
+                fbBox.className = "rounded-2xl p-4 border border-rose-200 bg-rose-50/80 text-sm space-y-2";
+                fbTitle.className = "font-extrabold text-base text-rose-800";
+                fbTitle.textContent = `❌ Not quite — the correct answer is ${q.answer}`;
+            }
+
+            document.getElementById('quiz-feedback-tip').innerHTML = `<strong>Mr Sprecks' Tip:</strong> ${q.tip}`;
+            document.getElementById('quiz-next-btn').textContent = isPracticeMode
+                ? "Next Practice Question →"
+                : (quizIndex === 9 ? "View Round Summary →" : "Next Question →");
+            fbBox.classList.remove('hidden');
+            updateStatusBar();
+        }
+
+        // Interactive Build-the-Atom helpers inside the Elements Quiz
+        function setQuizBuilderDisabled(disabled) {
+            document.querySelectorAll('#quiz-builder-panel .qb-ctrl').forEach(el => {
+                el.disabled = disabled;
+                el.classList.toggle('opacity-50', disabled);
+                el.classList.toggle('cursor-not-allowed', disabled);
+            });
+        }
+
+        function resetQuizBuilder() {
+            if (quizAnswered) return;
+            quizBuildState = { p: 0, n: 0, shells: [0, 0, 0, 0], period: null };
+            const groupSelect = document.getElementById('qb-group-select');
+            if (groupSelect) groupSelect.value = "";
+            document.querySelectorAll('.qb-period-btn').forEach(b => {
+                b.className = "qb-ctrl qb-period-btn py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100";
+            });
+            renderQuizBuilderUI();
+        }
+
+        function adjustQuizParticle(type, delta) {
+            if (quizAnswered) return;
+            quizBuildState[type] = Math.max(0, Math.min(25, quizBuildState[type] + delta));
+            renderQuizBuilderUI();
+        }
+
+        function adjustQuizShell(shellIdx, delta) {
+            if (quizAnswered) return;
+            const nextVal = quizBuildState.shells[shellIdx] + delta;
+            if (nextVal >= 0 && nextVal <= SHELL_MAX[shellIdx]) {
+                quizBuildState.shells[shellIdx] = nextVal;
+                renderQuizBuilderUI();
+            }
+        }
+
+        function selectQuizBuildPeriod(p) {
+            if (quizAnswered) return;
+            quizBuildState.period = p;
+            document.querySelectorAll('.qb-period-btn').forEach(b => {
+                if (parseInt(b.dataset.qp) === p) {
+                    b.className = "qb-ctrl qb-period-btn py-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-xs font-extrabold text-indigo-700";
+                } else {
+                    b.className = "qb-ctrl qb-period-btn py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100";
+                }
+            });
+        }
+
+        function renderQuizBuilderUI() {
+            document.getElementById('qb-p').textContent = quizBuildState.p;
+            document.getElementById('qb-n').textContent = quizBuildState.n;
+            quizBuildState.shells.forEach((val, idx) => {
+                document.getElementById(`qb-s${idx}`).textContent = val;
+            });
+
+            const lastNonZero = quizBuildState.shells.reduce((acc, v, i) => (v > 0 ? i : acc), -1);
+            const configDisplay = lastNonZero === -1 ? "—" : quizBuildState.shells.slice(0, lastNonZero + 1).join(',');
+            const totalE = quizBuildState.shells.reduce((a, b) => a + b, 0);
+
+            document.getElementById('quiz-bohr-container').innerHTML = createBohrSVG(quizBuildState.shells, {
+                p: quizBuildState.p,
+                n: quizBuildState.n
+            });
+            document.getElementById('quiz-visual-caption').textContent =
+                `Live Build • Z: ${quizBuildState.p} • Mass: ${quizBuildState.p + quizBuildState.n} • e⁻: ${totalE} (${configDisplay})`;
+        }
+
+        function handleQuizBuilderSubmit() {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            setQuizBuilderDisabled(true);
+
+            const q = quizQuestions[quizIndex];
+            const el = q.el;
+            const targetP = el.z;
+            const targetN = el.mass - el.z;
+            const targetShells = [0, 0, 0, 0];
+            el.shells.forEach((v, i) => targetShells[i] = v);
+
+            const selectedGroup = parseInt(document.getElementById('qb-group-select').value);
+
+            const pOk = quizBuildState.p === targetP;
+            const nOk = quizBuildState.n === targetN;
+            const eOk = quizBuildState.shells.every((v, i) => v === targetShells[i]);
+            const periodOk = quizBuildState.period === el.period;
+            const groupOk = selectedGroup === el.group;
+
+            const isCorrect = pOk && nOk && eOk && periodOk && groupOk;
+            const fbBox = document.getElementById('quiz-feedback');
+            const fbTitle = document.getElementById('quiz-feedback-title');
+
+            if (!isPracticeMode) {
+                quizResults.push({
+                    num: quizIndex + 1,
+                    category: q.category,
+                    symbol: el.symbol,
+                    isCorrect
+                });
+            }
+
+            if (isCorrect) {
+                if (!isPracticeMode) {
+                    quizCorrectCount++;
+                    quizCurrentStreak++;
+                    if (quizCurrentStreak > quizBestStreak) quizBestStreak = quizCurrentStreak;
+                }
+                sessionStreak++;
+                sessionScore += 10;
+                masteredSet.add(el.z);
+
+                fbBox.className = "rounded-2xl p-4 border border-emerald-200 bg-emerald-50/80 text-sm space-y-2";
+                fbTitle.className = "font-extrabold text-base text-emerald-800";
+                fbTitle.textContent = "✅ Spot on!";
+                document.getElementById('quiz-feedback-tip').innerHTML =
+                    `<strong>Mr Sprecks' Tip:</strong> You built <strong>${el.name} (${el.symbol})</strong> perfectly (${targetP}p, ${targetN}n, shells ${el.shells.join(',')}, Period ${el.period}, ${formatGroupLabel(el.group, el.tradGroup)})! ${q.tip}`;
+            } else {
+                if (!isPracticeMode) quizCurrentStreak = 0;
+                sessionStreak = 0;
+
+                const checks = [
+                    pOk ? `✅ <strong>Protons:</strong> Correct (${targetP}).` : `❌ <strong>Protons:</strong> Should be ${targetP} (Atomic Number Z).`,
+                    nOk ? `✅ <strong>Neutrons:</strong> Correct (${targetN}).` : `❌ <strong>Neutrons:</strong> Should be ${targetN} (${el.mass} − ${targetP}).`,
+                    eOk ? `✅ <strong>Electron Shells:</strong> Correct (${el.shells.join(',')}).` : `❌ <strong>Electron Shells:</strong> Should be ${el.shells.join(',')} (${targetP} electrons total).`,
+                    periodOk ? `✅ <strong>Period:</strong> Correct (Period ${el.period}).` : `❌ <strong>Period:</strong> Should be Period ${el.period} (${el.shells.length} occupied shell${el.shells.length > 1 ? 's' : ''}).`,
+                    groupOk ? `✅ <strong>Group:</strong> Correct (${formatGroupLabel(el.group, el.tradGroup)}).` : `❌ <strong>Group:</strong> Should be ${formatGroupLabel(el.group, el.tradGroup)}.`
+                ];
+
+                fbBox.className = "rounded-2xl p-4 border border-rose-200 bg-rose-50/80 text-sm space-y-2";
+                fbTitle.className = "font-extrabold text-base text-rose-800";
+                fbTitle.textContent = `❌ Not quite — here is Mr Sprecks' Lab Check for ${el.name} (${el.symbol}):`;
+                document.getElementById('quiz-feedback-tip').innerHTML =
+                    `<ul class="space-y-1 text-slate-700">${checks.map(c => `<li>${c}</li>`).join('')}</ul>`;
+            }
+
+            document.getElementById('quiz-next-btn').textContent = isPracticeMode
+                ? "Next Practice Question →"
+                : (quizIndex === 9 ? "View Round Summary →" : "Next Question →");
+            fbBox.classList.remove('hidden');
+            updateStatusBar();
+        }
+
+        function nextQuizQuestion() {
+            if (isPracticeMode) {
+                practiceCount++;
+                quizQuestions = [generateQuizQuestion(currentQuizTopic)];
+                quizIndex = 0;
+                renderQuizQuestion();
+                return;
+            }
+            if (quizIndex < 9) {
+                quizIndex++;
+                renderQuizQuestion();
+            } else {
+                showQuizSummary();
+            }
+        }
+
+        function showQuizSummary() {
+            document.getElementById('quiz-active-card').classList.add('hidden');
+            document.getElementById('quiz-summary-card').classList.remove('hidden');
+
+            const accuracy = Math.round((quizCorrectCount / 10) * 100);
+            const now = new Date();
+            quizCompletedAt = now.toLocaleString(undefined, {
+                year: 'numeric', month: 'short', day: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+
+            document.getElementById('summary-name-input').value = studentName;
+            updateDownloadButtonState();
+            document.getElementById('summary-topic-label').textContent = TOPIC_LABELS[currentQuizTopic] || 'All Topics';
+            document.getElementById('summary-timestamp').textContent = quizCompletedAt;
+            document.getElementById('summary-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('summary-correct').textContent = `${quizCorrectCount} / 10`;
+            document.getElementById('summary-streak').textContent = quizBestStreak;
+
+            // Performance badge & teacher comment
+            let badge = "🧪 Lab Apprentice";
+            let comment = "";
+            if (accuracy >= 90) {
+                badge = "🏆 Lab Master";
+                comment = "Outstanding lab work! You have a rock-solid grasp of the first 20 elements, their atomic structure, and their Periodic Table positions.";
+            } else if (accuracy >= 70) {
+                badge = "⭐ Strong Chemist";
+                comment = "Great progress! Review the Teacher Tips on any tricky questions and try another round to push for 90%+.";
+            } else {
+                badge = "🔬 Keep Practicing";
+                comment = "Good warm-up! Spend a few minutes in the Build the Atom Lab or First 20 Reference Grid, then retake the quiz.";
+            }
+            document.getElementById('summary-badge').textContent = badge;
+            document.getElementById('quiz-summary-comment').textContent = comment;
+
+            // Render Q1–Q10 breakdown strip
+            const strip = document.getElementById('summary-q-strip');
+            strip.innerHTML = quizResults.map(r => {
+                const shortCat = r.category === 'Atomic Structure' ? 'Structure'
+                    : r.category === 'Group & Period' ? 'Grp/Per'
+                    : r.category === 'Build the Atom' ? 'Build' : 'Bohr ID';
+                const styles = r.isCorrect
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                    : 'bg-rose-50 border-rose-200 text-rose-800';
+                return `
+                    <div class="p-2 rounded-xl border ${styles} text-center">
+                        <div class="text-xs font-extrabold">Q${r.num} ${r.isCorrect ? '✓' : '✗'}</div>
+                        <div class="text-[10px] font-semibold opacity-80 truncate">${r.symbol} • ${shortCat}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Renders a high-resolution (1200x800) Google Classroom report card
+         * onto an offscreen HTML5 Canvas and downloads it as a .jpg image.
+         */
+        function downloadSummaryJPG() {
+            const displayName = (studentName || '').trim();
+            if (!displayName) {
+                updateDownloadButtonState();
+                const nameInput = document.getElementById('summary-name-input');
+                if (nameInput) nameInput.focus();
+                return;
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 1200;
+            canvas.height = 800;
+            const ctx = canvas.getContext('2d');
+
+            const accuracy = Math.round((quizCorrectCount / 10) * 100);
+            const topicLabel = TOPIC_LABELS[currentQuizTopic] || 'All Topics';
+            const badgeText = document.getElementById('summary-badge').textContent;
+            const teacherNote = document.getElementById('quiz-summary-comment').textContent;
+
+            // Helper for rounded rectangles
+            function roundRect(x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+            }
+
+            // 1. Crisp White Background & Outer Border
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, 1200, 800);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 4;
+            roundRect(24, 24, 1152, 752, 24);
+            ctx.stroke();
+
+            // 2. Colored Header Banner
+            const grad = ctx.createLinearGradient(24, 24, 1176, 154);
+            grad.addColorStop(0, '#4338ca');
+            grad.addColorStop(1, '#0891b2');
+            ctx.fillStyle = grad;
+            roundRect(24, 24, 1152, 130, 24);
+            ctx.fill();
+            // Square off bottom corners of banner
+            ctx.fillRect(24, 120, 1152, 34);
+
+            ctx.fillStyle = '#a5f3fc';
+            ctx.font = 'bold 16px Inter, Arial, sans-serif';
+            ctx.fillText('MR SPRECKS • OFFICIAL LAB REPORT', 64, 72);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 30px Inter, Arial, sans-serif';
+            ctx.fillText('Test Yourself: The first 20 Elements — Elements Quiz', 64, 114);
+
+            // UWC Logo Pill in Header Banner
+            ctx.fillStyle = '#ffffff';
+            roundRect(896, 52, 252, 74, 16);
+            ctx.fill();
+
+            // Check whether the external logo can be exported without tainting the canvas
+            let drewLogoImage = false;
+            try {
+                const logoImg = document.getElementById('header-uwc-logo');
+                if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+                    const testCanvas = document.createElement('canvas');
+                    testCanvas.width = 1;
+                    testCanvas.height = 1;
+                    testCanvas.getContext('2d').drawImage(logoImg, 0, 0, 1, 1);
+                    testCanvas.toDataURL('image/png'); // Throws SecurityError if cross-origin tainted
+
+                    const maxW = 228;
+                    const maxH = 54;
+                    const scale = Math.min(maxW / logoImg.naturalWidth, maxH / logoImg.naturalHeight);
+                    const drawW = logoImg.naturalWidth * scale;
+                    const drawH = logoImg.naturalHeight * scale;
+                    const drawX = 896 + (252 - drawW) / 2;
+                    const drawY = 52 + (74 - drawH) / 2;
+                    ctx.drawImage(logoImg, drawX, drawY, drawW, drawH);
+                    drewLogoImage = true;
+                }
+            } catch (err) {
+                drewLogoImage = false;
+            }
+
+            if (!drewLogoImage) {
+                ctx.fillStyle = '#004b87';
+                ctx.font = 'bold 24px Inter, Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('UWC', 1022, 98);
+                ctx.textAlign = 'left';
+            }
+
+            // 3. Student Name & Metadata Box
+            ctx.fillStyle = '#f8fafc';
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 2;
+            roundRect(64, 184, 1072, 104, 16);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#64748b';
+            ctx.font = 'bold 16px Inter, Arial, sans-serif';
+            ctx.fillText('STUDENT NAME', 92, 218);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 32px Inter, Arial, sans-serif';
+            ctx.fillText(displayName, 92, 260);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#475569';
+            ctx.font = 'bold 18px Inter, Arial, sans-serif';
+            ctx.fillText(`Topic: ${topicLabel}`, 1108, 224);
+            ctx.font = '18px Inter, Arial, sans-serif';
+            ctx.fillText(`Completed: ${quizCompletedAt}`, 1108, 258);
+            ctx.textAlign = 'left';
+
+            // 4. Score Cards (Score, Accuracy, Best Streak)
+            const cards = [
+                { label: 'SCORE', value: `${quizCorrectCount} / 10`, bg: '#ecfdf5', border: '#a7f3d0', text: '#047857' },
+                { label: 'ACCURACY', value: `${accuracy}%`, bg: '#eef2ff', border: '#c7d2fe', text: '#4338ca' },
+                { label: 'BEST STREAK', value: `${quizBestStreak}`, bg: '#fffbeb', border: '#fde68a', text: '#b45309' }
+            ];
+            cards.forEach((c, idx) => {
+                const x = 64 + idx * 368;
+                ctx.fillStyle = c.bg;
+                ctx.strokeStyle = c.border;
+                ctx.lineWidth = 2;
+                roundRect(x, 316, 336, 126, 16);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.textAlign = 'center';
+                ctx.fillStyle = c.text;
+                ctx.font = 'bold 16px Inter, Arial, sans-serif';
+                ctx.fillText(c.label, x + 168, 354);
+                ctx.font = 'bold 46px Inter, Arial, sans-serif';
+                ctx.fillText(c.value, x + 168, 412);
+            });
+            ctx.textAlign = 'left';
+
+            // 5. Question-by-Question Breakdown (Q1–Q10)
+            ctx.fillStyle = '#475569';
+            ctx.font = 'bold 16px Inter, Arial, sans-serif';
+            ctx.fillText('QUESTION-BY-QUESTION BREAKDOWN (Q1–Q10)', 64, 484);
+
+            quizResults.forEach((r, idx) => {
+                const col = idx % 5;
+                const row = Math.floor(idx / 5);
+                const x = 64 + col * 218;
+                const y = 502 + row * 66;
+                const shortCat = r.category === 'Atomic Structure' ? 'Structure'
+                    : r.category === 'Group & Period' ? 'Grp/Per'
+                    : r.category === 'Build the Atom' ? 'Build' : 'Bohr ID';
+
+                ctx.fillStyle = r.isCorrect ? '#ecfdf5' : '#fff1f2';
+                ctx.strokeStyle = r.isCorrect ? '#a7f3d0' : '#fecdd3';
+                ctx.lineWidth = 2;
+                roundRect(x, y, 200, 54, 12);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.textAlign = 'center';
+                ctx.fillStyle = r.isCorrect ? '#065f46' : '#9f1239';
+                ctx.font = 'bold 18px Inter, Arial, sans-serif';
+                ctx.fillText(`Q${r.num}  ${r.isCorrect ? '✓' : '✗'}`, x + 100, y + 25);
+                ctx.font = '14px Inter, Arial, sans-serif';
+                ctx.fillText(`${r.symbol} • ${shortCat}`, x + 100, y + 45);
+            });
+            ctx.textAlign = 'left';
+
+            // 6. Teacher Feedback Box
+            ctx.fillStyle = '#fffbeb';
+            ctx.strokeStyle = '#fde68a';
+            ctx.lineWidth = 2;
+            roundRect(64, 650, 1072, 96, 16);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#92400e';
+            ctx.font = 'bold 16px Inter, Arial, sans-serif';
+            ctx.fillText("MR SPRECKS' TEACHER FEEDBACK", 92, 682);
+
+            ctx.fillStyle = '#334155';
+            ctx.font = '18px Inter, Arial, sans-serif';
+            // Wrap teacher note cleanly
+            const words = teacherNote.split(' ');
+            let line = '';
+            let lineY = 712;
+            for (let i = 0; i < words.length; i++) {
+                const testLine = line + words[i] + ' ';
+                if (ctx.measureText(testLine).width > 1016 && i > 0) {
+                    ctx.fillText(line.trim(), 92, lineY);
+                    line = words[i] + ' ';
+                    lineY += 24;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line.trim(), 92, lineY);
+
+            // Trigger JPG Download
+            const safeName = displayName.replace(/[^a-z0-9]/gi, '_').replace(/_+/g, '_');
+            const link = document.createElement('a');
+            link.download = `Elements_Quiz_${safeName}.jpg`;
+            link.href = canvas.toDataURL('image/jpeg', 0.95);
+            link.click();
+        }
+
+        // =========================================================
+        // MODE 2: BUILD THE ATOM LAB LOGIC
+        // =========================================================
+        function initBuilderDropdown() {
+            const select = document.getElementById('builder-element-select');
+            select.innerHTML = ELEMENTS.map(el =>
+                `<option value="${el.z}">${el.z}. ${el.name} (${el.symbol})</option>`
+            ).join('');
+        }
+
+        function loadBuilderElement(z) {
+            builderTarget = ELEMENTS.find(e => e.z === z) || ELEMENTS[0];
+            document.getElementById('builder-element-select').value = builderTarget.z;
+            document.getElementById('builder-target-name').textContent = builderTarget.name;
+            document.getElementById('builder-target-symbol').textContent = builderTarget.symbol;
+            document.getElementById('builder-target-atomic').textContent = builderTarget.z;
+            document.getElementById('builder-target-mass').textContent = builderTarget.mass;
+
+            const pill = document.getElementById('builder-mastered-pill');
+            pill.classList.toggle('hidden', !masteredSet.has(builderTarget.z));
+
+            resetBuilder();
+        }
+
+        function loadRandomBuilderElement() {
+            const others = ELEMENTS.filter(e => e.z !== builderTarget.z);
+            const next = others[Math.floor(Math.random() * others.length)];
+            loadBuilderElement(next.z);
+        }
+
+        function resetBuilder() {
+            builderState = { p: 0, n: 0, shells: [0, 0, 0, 0], period: null };
+            document.getElementById('builder-group-select').value = "";
+            document.querySelectorAll('.period-btn').forEach(b => {
+                b.className = "period-btn py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 hover:bg-slate-100";
+            });
+            document.getElementById('builder-feedback').classList.add('hidden');
+            renderBuilderUI();
+        }
+
+        function adjustParticle(type, delta) {
+            builderState[type] = Math.max(0, Math.min(25, builderState[type] + delta));
+            renderBuilderUI();
+        }
+
+        function adjustShell(shellIdx, delta) {
+            const nextVal = builderState.shells[shellIdx] + delta;
+            if (nextVal >= 0 && nextVal <= SHELL_MAX[shellIdx]) {
+                builderState.shells[shellIdx] = nextVal;
+                renderBuilderUI();
+            }
+        }
+
+        function selectBuilderPeriod(p) {
+            builderState.period = p;
+            document.querySelectorAll('.period-btn').forEach(b => {
+                if (parseInt(b.dataset.p) === p) {
+                    b.className = "period-btn py-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-sm font-extrabold text-indigo-700";
+                } else {
+                    b.className = "period-btn py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-700 hover:bg-slate-100";
+                }
+            });
+        }
+
+        function renderBuilderUI() {
+            const totalE = builderState.shells.reduce((a, b) => a + b, 0);
+            document.getElementById('ctrl-p').textContent = builderState.p;
+            document.getElementById('ctrl-n').textContent = builderState.n;
+            document.getElementById('builder-legend-p').textContent = builderState.p;
+            document.getElementById('builder-legend-n').textContent = builderState.n;
+            document.getElementById('builder-legend-e').textContent = totalE;
+
+            builderState.shells.forEach((val, idx) => {
+                document.getElementById(`ctrl-s${idx}`).textContent = val;
+            });
+
+            // Format live config string
+            const lastNonZero = builderState.shells.reduce((acc, v, i) => (v > 0 ? i : acc), -1);
+            const configDisplay = lastNonZero === -1 ? "—" : builderState.shells.slice(0, lastNonZero + 1).join(',');
+            document.getElementById('builder-live-z').textContent = `Z: ${builderState.p}`;
+            document.getElementById('builder-live-mass').textContent = `Mass: ${builderState.p + builderState.n}`;
+            document.getElementById('builder-live-config').textContent = `Config: ${configDisplay}`;
+
+            // Render live Bohr SVG
+            document.getElementById('builder-bohr-container').innerHTML = createBohrSVG(builderState.shells, {
+                p: builderState.p,
+                n: builderState.n
+            });
+        }
+
+        function checkBuiltAtom() {
+            const targetP = builderTarget.z;
+            const targetN = builderTarget.mass - builderTarget.z;
+            const targetShells = [0, 0, 0, 0];
+            builderTarget.shells.forEach((v, i) => targetShells[i] = v);
+
+            const selectedGroup = parseInt(document.getElementById('builder-group-select').value);
+
+            const pOk = builderState.p === targetP;
+            const nOk = builderState.n === targetN;
+            const eOk = builderState.shells.every((v, i) => v === targetShells[i]);
+            const periodOk = builderState.period === builderTarget.period;
+            const groupOk = selectedGroup === builderTarget.group;
+
+            const allCorrect = pOk && nOk && eOk && periodOk && groupOk;
+            const fb = document.getElementById('builder-feedback');
+            fb.classList.remove('hidden');
+
+            if (allCorrect) {
+                sessionScore += 25;
+                sessionStreak++;
+                masteredSet.add(builderTarget.z);
+                updateStatusBar();
+                document.getElementById('builder-mastered-pill').classList.remove('hidden');
+
+                fb.className = "rounded-2xl p-4 border border-emerald-200 bg-emerald-50 text-sm space-y-2";
+                fb.innerHTML = `
+                    <div class="font-extrabold text-emerald-800 text-base">🎉 Brilliant! You built ${builderTarget.name} (${builderTarget.symbol}) perfectly! (+25 pts)</div>
+                    <p class="text-emerald-900">${builderTarget.hook}</p>
+                    <div class="pt-1">
+                        <button onclick="loadRandomBuilderElement()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition">
+                            Build Next Element →
+                        </button>
+                    </div>
+                `;
+            } else {
+                sessionStreak = 0;
+                updateStatusBar();
+
+                const checks = [
+                    pOk ? `✅ <strong>Protons:</strong> Correct (${targetP}).` : `❌ <strong>Protons:</strong> Check the Atomic Number at the bottom-left (${targetP}).`,
+                    nOk ? `✅ <strong>Neutrons:</strong> Correct (${targetN}).` : `❌ <strong>Neutrons:</strong> Remember Mass Number minus Atomic Number (${builderTarget.mass} − ${targetP}).`,
+                    eOk ? `✅ <strong>Electron Shells:</strong> Spot on (${builderTarget.shells.join(',')}).` : `❌ <strong>Electron Shells:</strong> A neutral atom needs ${targetP} electrons total, filling inside-out (2, 8, 8, 2).`,
+                    periodOk ? `✅ <strong>Period:</strong> Correct (Period ${builderTarget.period}).` : `❌ <strong>Period:</strong> Count how many electron shells are occupied.`,
+                    groupOk ? `✅ <strong>Group:</strong> Correct (${formatGroupLabel(builderTarget.group, builderTarget.tradGroup)}).` : `❌ <strong>Group:</strong> Look at the number of electrons in the outermost shell${builderTarget.z === 2 ? ' (remember Helium is a full-shell Noble Gas!)' : ''}.`
+                ];
+
+                fb.className = "rounded-2xl p-4 border border-amber-200 bg-amber-50 text-sm space-y-1.5";
+                fb.innerHTML = `
+                    <div class="font-extrabold text-amber-900">Almost there! Here is Mr Sprecks' Lab Check:</div>
+                    <ul class="space-y-1 text-slate-700">${checks.map(c => `<li>${c}</li>`).join('')}</ul>
+                `;
+            }
+        }
+
+        // =========================================================
+        // MODE 3: FIRST 20 REFERENCE GRID LOGIC
+        // =========================================================
+        const GROUP_COLS = [1, 2, 13, 14, 15, 16, 17, 18];
+
+        function renderReferenceGrid() {
+            const grid = document.getElementById('reference-grid');
+            grid.innerHTML = '';
+
+            for (let period = 1; period <= 4; period++) {
+                const row = document.createElement('div');
+                row.className = "grid grid-cols-9 gap-2 items-stretch";
+
+                // Period Label
+                const pLabel = document.createElement('div');
+                pLabel.className = "flex items-center justify-center font-extrabold text-xs text-slate-500 bg-slate-100 rounded-xl";
+                pLabel.textContent = `P${period}`;
+                row.appendChild(pLabel);
+
+                // 8 Group Columns
+                GROUP_COLS.forEach(group => {
+                    const el = ELEMENTS.find(e => e.period === period && e.group === group);
+                    if (el) {
+                        const isMastered = masteredSet.has(el.z);
+                        const cell = document.createElement('button');
+                        cell.onclick = () => showReferenceDetail(el.z);
+                        cell.className = `relative p-2 rounded-xl border-2 text-left transition-all flex flex-col justify-between min-h-[68px] ${el.color}`;
+                        cell.innerHTML = `
+                            <div class="flex items-center justify-between w-full">
+                                <span class="text-[11px] font-bold text-slate-500 flex items-center gap-1">
+                                    ${el.z}
+                                    ${isMastered ? '<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block" title="Mastered"></span>' : ''}
+                                </span>
+                                <span class="text-[11px] font-extrabold text-slate-700 bg-white/80 px-1.5 py-0.5 rounded border border-slate-200/80" title="Atomic Mass (Whole Number)">${el.mass}</span>
+                            </div>
+                            <div class="text-lg font-extrabold text-slate-900 leading-none my-1">${el.symbol}</div>
+                            <div class="text-[10px] font-semibold text-slate-600 truncate w-full">${el.name}</div>
+                        `;
+                        row.appendChild(cell);
+                    } else {
+                        const empty = document.createElement('div');
+                        empty.className = "rounded-xl bg-slate-50/40 border border-dashed border-slate-200/60";
+                        row.appendChild(empty);
+                    }
+                });
+
+                grid.appendChild(row);
+            }
+        }
+
+        function showReferenceDetail(z) {
+            const el = ELEMENTS.find(e => e.z === z) || ELEMENTS[0];
+            const neutrons = el.mass - el.z;
+
+            document.getElementById('ref-bohr-container').innerHTML = createBohrSVG(el.shells, { symbol: el.symbol });
+            document.getElementById('ref-config-pill').textContent = `Shells: ${el.shells.join(',')}`;
+            document.getElementById('ref-category').textContent = el.category;
+            document.getElementById('ref-title').textContent = `${el.name} (${el.symbol}) — Z = ${el.z}, Mass = ${el.mass}`;
+            document.getElementById('ref-p').textContent = el.z;
+            document.getElementById('ref-n').textContent = neutrons;
+            document.getElementById('ref-e').textContent = el.z;
+            document.getElementById('ref-period').textContent = el.period;
+            document.getElementById('ref-group').textContent = `${el.group} (${el.tradGroup})`;
+            document.getElementById('ref-hook').textContent = el.hook;
+
+            document.getElementById('ref-build-btn').onclick = () => {
+                loadBuilderElement(el.z);
+                switchMode('builder');
+            };
+        }
+
+        // =========================================================
+        // INITIALIZE APP ON LOAD
+        // =========================================================
+        window.onload = function () {
+            initBuilderDropdown();
+            loadBuilderElement(11); // Start builder with Sodium (Na)
+            renderReferenceGrid();
+            showReferenceDetail(6); // Default detail card to Carbon (C)
+            startPractice('all');   // Launch in Practice Mode on All Topics
+            updateStatusBar();
+        };
+    </script>
+</body>
+</html>
